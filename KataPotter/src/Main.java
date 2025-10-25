@@ -23,8 +23,8 @@ public class Main {
         System.out.println("El precio total es de: " + comprarLibro(compararLibro(cesta)));
     }
 
-    public static float comprarLibro(ArrayList<Integer> copias){
-        float precioTotal = 0;
+    public static double comprarLibro(ArrayList<Integer> copias){
+        double precioTotal = 0;
 
         for (int copia : copias){
             switch (copia){
@@ -49,7 +49,7 @@ public class Main {
                     System.out.println(precioTotal);
                     break;
             }
-            precioTotal = Math.round(precioTotal * 100f) / 100f;
+            precioTotal = Math.round(precioTotal * 100.00) / 100.00;
         }
 
         return precioTotal;
