@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class Main {
     public static void main(String[] args) {
@@ -22,27 +23,33 @@ public class Main {
         System.out.println("El precio total es de: " + comprarLibro(compararLibro(cesta)));
     }
 
-    public static int comprarLibro(ArrayList<Integer> copias){
-        int precioTotal = 0;
+    public static float comprarLibro(ArrayList<Integer> copias){
+        float precioTotal = 0;
 
         for (int copia : copias){
             switch (copia){
                 case 2:
-                    precioTotal += precioTotal + ((copia*8) - (copia*8*0.05));
+                    precioTotal += ((copia*8) - (copia*8*0.05));
+                    System.out.println(precioTotal);
                     break;
                 case 3:
-                    precioTotal += precioTotal + ((copia*8) - (copia*8*0.1));
+                    precioTotal += ((copia*8) - (copia*8*0.1));
+                    System.out.println(precioTotal);
                     break;
                 case 4:
-                    precioTotal += precioTotal + ((copia*8) - (copia*8*0.2));
+                    precioTotal += ((copia*8) - (copia*8*0.2));
+                    System.out.println(precioTotal);
                     break;
                 case 5:
-                    precioTotal += precioTotal + ((copia*8) - (copia*8*0.25));
+                    precioTotal +=  ((copia*8) - (copia*8*0.25));
+                    System.out.println(precioTotal);
                     break;
                 default:
-                    precioTotal = precioTotal + 8;
+                    precioTotal += 8;
+                    System.out.println(precioTotal);
                     break;
             }
+            precioTotal = Math.round(precioTotal * 100f) / 100f;
         }
 
         return precioTotal;
@@ -50,13 +57,23 @@ public class Main {
 
     public static ArrayList<Integer> compararLibro(ArrayList<Libro> libros){
         ArrayList<Integer> copias = new ArrayList<Integer>();
+        ArrayList<Libro> librosRepetidos = new ArrayList<>(libros);
 
-        for (Libro libro : libros){
+        for (Libro libroUnico : libros) {
             int copiasTotales = 0;
 
-            for (Libro libroAComparar : libros){
-                if (libroAComparar.name.equals(libro.name)) {
+            if (!librosRepetidos.contains(libroUnico) ) {
+                continue;
+            }
+
+            Iterator<Libro> iteracion = librosRepetidos.iterator();
+
+            while (iteracion.hasNext()) {
+                Libro libroAComparar = iteracion.next();
+
+                if (libroAComparar.name.equals(libroUnico.name)) {
                     copiasTotales++;
+                    iteracion.remove();
                 }
             }
 

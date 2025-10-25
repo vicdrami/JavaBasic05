@@ -40,8 +40,17 @@ public class LibroTest {
             assertEquals( new ArrayList<>(Arrays.asList(5, 4, 3, 2, 1)), Main.compararLibro(cesta));
         }
 
+        @Test
         public void comprarLibroTest(){
-            assertEquals( 100.4, new ArrayList<>(Arrays.asList(5, 4, 3, 2, 1)));
+            ArrayList<Integer> cesta = new ArrayList<>();
+
+            cesta.add(1);
+            cesta.add(2);
+            cesta.add(3);
+            cesta.add(4);
+            cesta.add(5);
+
+            assertEquals( 100.40, Main.comprarLibro(cesta));
         }
 
 }
